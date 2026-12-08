@@ -1,0 +1,91 @@
+<!DOCTYPE html>
+<html>
+<head>
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<style>
+  body { font-family: sans-serif; background: #111; color: white; text-align: center; padding: 20px; }
+  h1 { color: #00ff88; }
+  button { width: 100%; padding: 15px; margin: 10px 0; font-size: 18px; border: none; border-radius: 12px; font-weight: bold; }
+  .local { background: #ffcc00; color: black; }
+  .host { background: #00ff88; color: black; }
+  .gabung { background: #0088ff; color: white; }
+  input { width: 90%; padding: 15px; font-size: 18px; text-align: center; border-radius: 12px; border: 2px solid #00ff88; }
+  #hasil { margin-top: 20px; background: #222; padding: 15px; border-radius: 12px; word-break: break-all; }
+  .box { border: 1px solid #333; padding: 15px; border-radius: 12px; margin: 15px 0; }
+</style>
+</head>
+<body>
+
+<h1>SHARE FILE BY SALIM🔥</h1>
+<p>Sharing file, tanpa ribet!</p>
+
+<!-- MODE 0: LOCAL OFFLINE - YANG BARU! -->
+<div class="box">
+<h2>📡 MODE LOCAL OFFLINE</h2>
+<p style="color:#aaa; font-size:14px;">Buat yang sebelahan. Gak pake kuota, gak pake internet!</p>
+<button class="local" onclick="jadiLocal()">📡 JADI HOST LOCAL</button>
+<p style="font-size:13px;">1. Nyalain Hotspot HP kamu<br>2. Suruh temen kamu nyambung ke Hotspot kamu<br>3. Pencet tombol di atas</p>
+</div>
+
+<!-- MODE 1: JARAK JAUH -->
+<div class="box">
+<h2>🌍 MODE JARAK JAUH(ONLINE)</h2>
+<p style="color:#aaa; font-size:14px;">Buat yang berbeda tempat. Pake Relay + Kode.</p>
+<button class="host" onclick="jadiHost()">🚀 JADI HOST JARAK JAUH</button>
+</div>
+
+<!-- MODE 2: GABUNG -->
+<div class="box">
+<h2>📥 GABUNG KE TEMAN</h2>
+<input id="kode" placeholder="MASUKIN KODE / IP" maxlength="30">
+<button class="gabung" onclick="gabung()">📥 GABUNG</button>
+<p style="font-size:13px; color:#aaa;">Kalau LOCAL, masukin IP temen kamu, misal: 192.168.43.1:8080<br>Kalau JARAK JAUH, masukan Kode 6 digit</p>
+</div>
+
+<div id="hasil">Belum ngapa-ngapain...</div>
+
+<script>
+function jadiLocal() {
+  // Ambil IP lokal HP mas dari Java
+  let ip = Android.getLocalIp();
+  document.getElementById('hasil').innerHTML =
+    "<h2 style='color:#ffcc00;'>MODE LOCAL AKTIF!</h2>" +
+    "Suruh temen kamu buka di browser / di APK-nya:<br><br>" +
+    "<h1 style='color:#ffcc00; font-size:28px;'>http://" + ip + ":8080</h1><br>" +
+    "Jangan lupa jalanin dulu di Termux:<br><b>python3 relay.py</b><br><br>" +
+    "Pilih folder + izin :r / :rw seperti biasa!<br><br>" +
+    "✅ Gak pake kuota! ✅ Gak pake internet! ✅ Super kenceng!";
+  Android.toast("Mode LOCAL! IP: " + ip);
+}
+
+function jadiHost() {
+  let kode = Android.jadiHost();
+  document.getElementById('hasil').innerHTML =
+    "KODE KAMU: <h1 style='color:#00ff88; font-size:40px;'>" + kode + "</h1>" +
+    "Kirim kode ini ke temen kamu lewat WA!<br><br>Relay di Termux sudah siap? Jalanin <b>python3 relay.py</b> ya!";
+  Android.toast("Kamu jadi HOST Jarak Jauh! Kode: " + kode);
+}
+
+function gabung() {
+  let kode = document.getElementById('kode').value;
+  if (kode.length < 3) {
+    alert("Isi dulu kode / IP-nya!");
+    return;
+  }
+  // Kalau yang dimasukin ada titik (.) berarti itu IP Local, bukan Kode
+  if (kode.includes('.') || kode.includes(':')) {
+    document.getElementById('hasil').innerHTML =
+      "Nyambung ke LOCAL: <b>" + kode + "</b><br><br>" +
+      "Lagi buka <a href='http://" + kode + "' style='color:#ffcc00;'>http://" + kode + "</a> ...<br>" +
+      "Kalau gak kebuka, pastiin kamu udah nyambung ke Hotspot temen kamu ya!";
+    window.location.href = "http://" + kode;
+  } else {
+    let hasil = Android.gabung(kode);
+    document.getElementById('hasil').innerHTML = hasil + "<br><br>Lagi nyambung ke Relay temen kamu...";
+  }
+}
+</script>
+
+</body>
+</html>
+
